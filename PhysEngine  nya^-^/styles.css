@@ -1,0 +1,229 @@
+body {
+   background-color: grey;
+   overflow: hidden;
+}
+
+
+#Axis-Visual {
+    position: absolute;
+    display: none;
+    #red-arrow-axis {
+        position: relative;
+        width: 50px;
+        top: 25px; 
+        cursor: move;
+    }
+    #green-arrow-axis {
+        position: relative;
+        cursor: move;
+        width: 50px;
+        top: -45px; 
+        right: -35px;
+        
+    }
+    #rotate-visual {
+        position: relative;
+        cursor: grab;
+        width: 60px;
+        
+    }
+    #scale-arrow-x {
+        position: relative;
+        cursor: ew-resize;
+        width: 50px;
+        top: 25px;
+    }
+    #scale-arrow-y {
+        position: relative;
+        cursor: ns-resize;
+        width: 50px;
+        top: -45px;
+        right: -35px;
+    }
+}
+#Axis-Visual #red-arrow-axis,
+#Axis-Visual #green-arrow-axis,
+#Axis-Visual #rotate-visual,
+#Axis-Visual #scale-arrow-x, 
+#Axis-Visual #scale-arrow-y {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    -webkit-user-drag: none !important;
+    -khtml-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+
+
+#Top-Bar-Bg {
+    outline: cyan solid 2px;
+    background-color: #070a15;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+    box-sizing: border-box;
+}
+
+.Left-Panel {
+    display: none;
+    outline: cyan solid 2px;
+    background-color: #070a15;
+    position: fixed;
+    min-height:100%;
+    left: 0;
+    width: 220px;
+    z-index: 1;
+}
+.Bottom-Panel {
+    display: none;
+    outline: cyan solid 2px;
+    background-color: #070a15;
+    position: fixed;
+    min-width: 100%;
+    z-index: 0;
+    bottom: 00px;
+    height: 40px;
+}
+#Run-Btn,#Stop-Btn {
+    outline: cyan solid 2px;
+    background-color: #070a15;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    border: none;
+    padding: 5px;
+    left: 0;
+    margin:auto;
+}
+#Run-Btn:hover,#Stop-Btn:hover {
+    background-color: #597aff;
+}
+
+
+
+.gizmo-btn {
+    outline: cyan solid 2px;
+    background-color: #070a15;
+    background-size: 200px;
+    width: 26px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: none;
+    padding: 3px; 
+    font-size: 16px;
+}
+.gizmo-btn:hover {
+    background-color: #597aff;;
+}  
+
+
+#InspectorWindow {
+    outline: cyan solid 2px;
+    position: fixed;
+    top: 50px;
+    width: 200px;
+    background-color:#070a15;
+    color: white;
+    padding: 10px;
+    box-sizing: border-box;
+    z-index: 10;
+    #inspector-attributes {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    #Object-Name {
+        outline: cyan solid 2px;
+        background-color: #070a15;
+        border: none;
+        color: white;
+        font-weight: bold;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+    #transform-section, #phys-section {
+        margin-top: 0px;
+        .section {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        input {
+            outline: cyan solid 1px;
+            width: 50px;
+            margin-left: 5px;
+            background-color: #070a15;
+            border: none;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        h2 {
+            font-size: 22px;
+            margin: 0.2em 0;
+        }
+        label {
+            font-size: 16px;
+            margin: 0;
+            flex: 1;
+        }
+    }
+    #delete-object {
+        outline: cyan solid 2px;
+        background-color: #070a15;
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    #appearance-section {
+        h2 {
+            font-size: 22px;
+            margin: 0.5em 0;
+        }
+        #White-Color,#Black-Color,#Green-Color,#Blue-Color,#Yellow-Color,#Cyan-Color,#Pink-Color,#Grey-Color {
+            outline: cyan solid 2px;
+            cursor: pointer;
+            border-radius: 3px;
+            border: none;
+            width: 30px;
+            height: 30px;
+            margin: 0.5px; /* gap between color btns */
+        }
+        #Black-Color {
+            background-color: black;
+        }
+        #Green-Color {
+            background-color: rgb(0, 213, 0);
+        }
+        #Blue-Color {
+            background-color: rgb(80, 217, 255);
+        }
+        #Yellow-Color {
+            background-color: yellow;
+        }
+        #Cyan-Color {
+            background-color: rgb(77, 255, 225);
+        }
+        #Pink-Color {
+            background-color: rgb(255, 118, 221);
+        }
+        #Grey-Color {
+            background-color: rgb(35, 35, 35);
+        }
+    }
+}

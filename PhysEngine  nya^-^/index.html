@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <script src="script.js" defer></script>
+    <script src="GizmoHandler.js"></script>
+    <script src="ObjectAttributes.js"></script>
+    <script src="WindowDrag.js"></script>
+    <script src="PhysicsUpdate.js"></script>
+</head>
+
+<body>
+    <div class="TopBar">
+        <div id="Top-Bar-Bg" onclick="if (event.currentTarget === event.target) deselectAll()">
+            <button id="AddCircle" onclick="AddObject('circle')">Add Circle</button>
+            <button id="AddSquare" onclick="AddObject('square')">Add Square</button>
+            <img id="gizmo-pos-select" class="gizmo-btn" onclick="setGizmoState('pos')" src="Images/Position-Icon.png"/>
+            <img id="gizmo-rot-select" class="gizmo-btn"onclick="setGizmoState('rot')" src="Images/Rotate-Icon.png"/>
+            <img id="gizmo-scale-select" class="gizmo-btn" onclick="setGizmoState('scale')" src="Images/Resize-Icon.png"/>
+            <button id="Run-Btn" onclick="setRunState('run')">Run Simulation</button>
+            <button id="Stop-Btn" onclick="setRunState('stop')" style="display: none;">Stop Simulation</button>
+        </div>
+    </div>
+    <div class="Left-Panel"></div>
+    <div class="Bottom-Panel"></div>
+
+    <div id="Scene">
+        <div id="Object-Container"></div> <!--holds all objects in the scene-->
+        <div id="InspectorWindow" style="display:none" class="draggable">
+            <div id="inspector-attributes">
+                <input type="text" id="Object-Name" value="" >
+                <div id="transform-section">
+                    <div class="section">
+                        <h2>Position</h2>
+                        <div class="row">
+                            <label>X:<input type="number" id="pos-x" value="" title="Read Only" disabled></label>
+                            <label>Y:<input type="number" id="pos-y" value="" title="Read Only" disabled></label>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h2>Angle</h2>
+                        <div class="row">
+                            <label>°<input type="number" id="rot" value="" title="Read Only" disabled></label>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h2>Scale</h2>
+                        <div class="row">
+                            <label>X:<input type="number" id="scale-x" value="" title="Read Only" disabled></label>
+                            <label>Y:<input type="number" id="scale-y" value="" title="Read Only" disabled></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="phys-section">
+                    <div class="section">
+                        <h2>Physics</h2>
+                        <div class="row">
+                            <label id="kinematic-label"><b>isKinematic:</b><input type="checkbox" id="isKinematic-toggle" onchange="KinematicToggleChange(this)"></label>
+                        </div>
+                        <div class="row">
+                            <label for="gravity-input"><b>Gravity:</b>
+                            <input type="number" id="gravity-input" name="quantity" value="100" onchange="GravityInputChanged(this.value)"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id = "appearance-section">
+                    <div class="section">
+                    <h2>Appearance</h2>
+                        <div class="Colors-Grid-Holder">
+                            <button id="White-Color" onclick="setObjectColor(selectedElement, 'white')"></button>
+                            <button id="Black-Color" onclick="setObjectColor(selectedElement, 'black')"></button>
+                            <button id="Grey-Color" onclick="setObjectColor(selectedElement, 'grey')"></button>
+                            <button id="Green-Color" onclick="setObjectColor(selectedElement, 'green')"></button>
+                            <button id="Blue-Color" onclick="setObjectColor(selectedElement, 'blue')"></button>
+                            <button id="Yellow-Color" onclick="setObjectColor(selectedElement, 'yellow')"></button>
+                            <button id="Cyan-Color" onclick="setObjectColor(selectedElement, 'cyan')"></button>
+                            <button id="Pink-Color" onclick="setObjectColor(selectedElement, 'pink')"></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="delete-object" onclick="deleteSelected()">Delete Object</button>
+            </div>
+        </div>
+
+        <div id="Axis-Visual">
+            <img id="red-arrow-axis" src="Images/X-Axis.png">
+            <img id="green-arrow-axis" src="Images/Y-Axis.png">
+            <img id="rotate-visual" src="Images/rotate.png">
+            <img id="scale-arrow-x" src="Images/ScaleX.png">
+            <img id="scale-arrow-y" src="Images/ScaleY.png">
+        </div>
+    </div>
+</body>
+</html>
